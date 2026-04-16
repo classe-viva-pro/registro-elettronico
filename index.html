@@ -1,0 +1,920 @@
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/index.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cp:#1a3a5c;--ca:#2e7d9f;--cg:#c8973a;--cb:rgba(0,0,0,0.12);--cs:#2d7a4f;--cd:#b03030;--r:8px;--serif:'Playfair Display',Georgia,serif;--sans:'Nunito','Segoe UI',sans-serif}
+body,#root{font-family:var(--sans);min-height:600px}
+#login-wrap{min-height:600px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#1a3a5c 0%,#2e7d9f 60%,#c8973a 100%);position:relative;overflow:hidden}
+#login-wrap::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lbox{background:var(--color-background-primary,white);border-radius:18px;padding:2.2rem 2rem;width:330px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;z-index:1}
+.llogo{width:64px;height:64px;background:linear-gradient(135deg,var(--cg),#e0a840);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:white;font-weight:800;margin:0 auto 1rem;font-family:var(--serif)}
+.lbox h2{font-size:20px;font-family:var(--serif);font-weight:700;color:var(--color-text-primary);margin-bottom:3px}
+.lbox .sub{font-size:11px;color:var(--color-text-secondary);margin-bottom:1.4rem;letter-spacing:.5px;text-transform:uppercase}
+.lroles{display:flex;gap:5px;background:var(--color-background-secondary,#f0f0f0);border-radius:10px;padding:4px;margin-bottom:1.1rem}
+.lrole{flex:1;padding:7px 5px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--sans);transition:all .2s}
+.lrole.active{background:var(--color-background-primary,white);color:var(--ca);box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.lfield{position:relative;margin-bottom:.9rem}
+.lfield input{width:100%;padding:11px 42px 11px 15px;border:1.5px solid var(--cb);border-radius:9px;font-size:13px;background:var(--color-background-primary,white);color:var(--color-text-primary);font-family:var(--sans);transition:border .2s}
+.lfield input:focus{outline:none;border-color:var(--ca)}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--color-text-secondary)}
+.lbtn{width:100%;padding:12px;background:linear-gradient(135deg,var(--ca),var(--cp));color:white;border:none;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;font-family:var(--sans);letter-spacing:.3px;margin-bottom:.8rem}
+.lbtn:hover{opacity:.9}
+.lerr{color:var(--cd);font-size:12px;min-height:18px;margin-bottom:.4rem;font-weight:600}
+.lhint{font-size:11px;color:var(--color-text-secondary);line-height:1.7}
+.cpwd{font-size:11px;color:var(--ca);cursor:pointer;display:inline-block;margin-top:.5rem;font-weight:700}
+.header{background:var(--cp);padding:.7rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-i{width:38px;height:38px;background:var(--cg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;color:white;font-weight:800;font-family:var(--serif)}
+.logo h1{color:white;font-size:17px;font-weight:700;font-family:var(--serif);letter-spacing:.3px}
+.logo span{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:.5px;text-transform:uppercase}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ubadge{font-size:11px;color:rgba(255,255,255,.8);padding:3px 10px;background:rgba(255,255,255,.12);border-radius:18px;font-weight:600}
+.mbtn{padding:5px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.7);font-size:11px;cursor:pointer;font-family:var(--sans);font-weight:700;transition:all .2s}
+.mbtn.active{background:var(--cg);border-color:var(--cg);color:white}
+.lout{padding:5px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);font-size:11px;cursor:pointer;font-family:var(--sans);font-weight:700}
+.lout:hover{background:rgba(255,255,255,.18);color:white}
+.cbar{background:var(--ca);padding:.4rem 1.2rem;display:flex;align-items:center;gap:10px;font-size:12px;color:white;flex-wrap:wrap}
+.cbar select{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:white;padding:3px 8px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--sans)}
+.cbar select option{color:#333;background:white}
+.cbar-btn{padding:3px 10px;border-radius:5px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:white;font-size:10px;cursor:pointer;font-family:var(--sans);font-weight:700}
+.cbar-btn:hover{background:rgba(255,255,255,.25)}
+.tabs{display:flex;background:var(--color-background-primary,white);border-bottom:1px solid var(--cb);overflow-x:auto}
+.tab{padding:10px 13px;font-size:11px;cursor:pointer;border-bottom:2px solid transparent;color:var(--color-text-secondary);white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:4px;font-family:var(--sans);font-weight:600;letter-spacing:.2px}
+.tab:hover{color:var(--ca)}
+.tab.active{border-bottom-color:var(--ca);color:var(--ca)}
+.content{padding:.9rem 1.2rem}
+.stitle{font-size:15px;font-weight:700;color:var(--color-text-primary);margin-bottom:.7rem;display:flex;align-items:center;gap:7px;font-family:var(--serif)}
+.card{background:var(--color-background-primary,white);border:.5px solid var(--cb);border-radius:10px;padding:1rem 1.2rem;margin-bottom:.9rem}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700;font-family:var(--sans);letter-spacing:.3px}
+.bg{background:#e6f4ed;color:var(--cs)}.br{background:#faeaea;color:var(--cd)}
+.bb{background:#e6f1fb;color:#185fa5}.bo{background:#faf0de;color:var(--cg)}
+.bx{background:var(--color-background-secondary,#f0f0f0);color:var(--color-text-secondary)}
+.bt{background:#e8f4f8;color:#1a6b8a}.bp3{background:#f3e8fb;color:#7c3d8a}
+.giu-no{background:#faeaea;color:var(--cd)}.giu-si{background:#e6f4ed;color:var(--cs)}
+.vis-no{background:#faf0de;color:var(--cg)}.vis-si{background:#e6f4ed;color:var(--cs)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--sans)}
+th{text-align:left;padding:7px 9px;background:var(--color-background-secondary,#f8f8f8);color:var(--color-text-secondary);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--cb);white-space:nowrap}
+td{padding:7px 9px;border-bottom:.5px solid var(--cb);vertical-align:middle}
+tr:hover td{background:var(--color-background-secondary,#fafafa)}
+tr:last-child td{border-bottom:none}
+.fr{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:10px;color:var(--color-text-secondary);font-weight:700;font-family:var(--sans);letter-spacing:.4px;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;background:var(--color-background-primary,white);color:var(--color-text-primary);font-size:12px;font-family:var(--sans)}
+.fg textarea{resize:vertical;min-height:55px;line-height:1.5}
+.btn{padding:6px 15px;border-radius:7px;border:.5px solid var(--cb);cursor:pointer;font-size:11px;font-weight:700;transition:all .15s;background:var(--color-background-primary,white);color:var(--color-text-primary);font-family:var(--sans)}
+.btn:hover{background:var(--color-background-secondary,#f0f0f0)}
+.bp2{background:var(--ca);color:white;border-color:var(--ca)}.bp2:hover{background:var(--cp)}
+.bd{background:var(--cd);color:white;border-color:var(--cd)}
+.bg2{background:var(--cs);color:white;border-color:var(--cs)}
+.bgold{background:var(--cg);color:white;border-color:var(--cg)}
+.bsm{padding:3px 9px;font-size:10px}
+/* presenza pills */
+.pc{width:27px;height:27px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;font-weight:800;border:1.5px solid transparent;transition:all .15s;font-family:var(--sans)}
+.pc:hover{transform:scale(1.12)}
+.pp{background:#e6f4ed;color:var(--cs);border-color:#a8d5b8}
+.pa{background:#faeaea;color:var(--cd);border-color:#f0b0b0}
+.pr{background:#faf0de;color:var(--cg);border-color:#e8c87a}
+.pu{background:#e6f1fb;color:#185fa5;border-color:#a8cef5}
+.pc-reset{background:var(--color-background-secondary,#f0f0f0);color:var(--color-text-secondary);border:.5px solid var(--cb);width:23px;height:23px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all .15s}
+.pc-reset:hover{background:#faeaea;color:var(--cd)}
+/* orario chip */
+.orario-chip{display:inline-flex;align-items:center;gap:5px;background:var(--color-background-secondary,#f0f0f0);border:.5px solid var(--cb);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;font-family:var(--sans)}
+.orario-chip.rit{background:#faf0de;border-color:#e8c87a;color:var(--cg)}
+.orario-chip.usc{background:#e6f1fb;border-color:#a8cef5;color:#185fa5}
+.orario-chip input[type=time]{border:none;background:transparent;font-size:11px;font-weight:700;font-family:var(--sans);color:inherit;cursor:pointer;width:68px;padding:0}
+/* voti */
+.vc{width:25px;height:25px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;margin:1px}
+.vs{background:#e6f4ed;color:var(--cs)}.vi{background:#faeaea;color:var(--cd)}
+.vcx{display:inline-flex;align-items:center;gap:2px;background:var(--color-background-secondary,#f0f0f0);border-radius:5px;padding:2px 5px;margin:1px}
+.vcx span{font-size:11px;font-weight:800}
+.vcx button{background:none;border:none;cursor:pointer;color:var(--cd);font-size:11px;padding:0 1px}
+/* firme */
+.ftable{width:100%;border-collapse:collapse;font-size:12px}
+.ftable th{padding:9px 11px;background:var(--cp);color:white;font-size:10px;font-weight:700;text-align:center;border:1px solid rgba(255,255,255,.12);letter-spacing:.5px;text-transform:uppercase}
+.ftable th:first-child{text-align:left}
+.ftable td{padding:9px 11px;border:1px solid var(--cb);vertical-align:middle}
+.ftable tr:nth-child(even) td{background:var(--color-background-secondary,#f9f9f9)}
+.frow-ok{background:#e6f4ed!important;border-left:3px solid var(--cs)!important}
+.frow-no{border-left:3px solid #f0b0b0!important}
+.ora-badge{width:30px;height:30px;border-radius:50%;background:var(--cp);color:white;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+/* classi */
+.classe-tag{display:inline-flex;align-items:center;gap:5px;background:var(--color-background-secondary,#f0f0f0);border:.5px solid var(--cb);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;font-family:var(--sans);cursor:pointer;transition:all .15s}
+.classe-tag:hover{background:var(--color-background-primary,white);border-color:var(--ca)}
+.classe-tag.active{background:var(--ca);color:white;border-color:var(--ca)}
+.classe-tag button{background:none;border:none;cursor:pointer;font-size:13px;color:inherit;opacity:.6;line-height:1;padding:0 0 0 3px}
+.classe-tag button:hover{opacity:1}
+/* note */
+.ni{padding:10px 12px;border-left:3px solid;border-radius:0 7px 7px 0;background:var(--color-background-secondary,#f8f8f8);margin-bottom:8px;font-size:12px}
+.nidisc{border-color:var(--cd)}.nigen{border-color:var(--ca)}
+.comp-card{background:var(--color-background-primary,white);border:.5px solid var(--cb);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.7rem}
+.comp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.comp-mat{font-weight:700;font-size:13px;font-family:var(--serif);color:var(--cp)}
+.comp-body{font-size:12px;line-height:1.6}
+.comp-meta{font-size:10px;color:var(--color-text-secondary);font-style:italic;margin-top:5px}
+.att-card{background:var(--color-background-primary,white);border:.5px solid var(--cb);border-left:4px solid var(--ca);border-radius:0 10px 10px 0;padding:.9rem 1.1rem;margin-bottom:.7rem}
+.att-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.att-mat{font-weight:700;font-size:13px;font-family:var(--serif);color:var(--ca)}
+.att-body{font-size:12px;line-height:1.6}
+.att-meta{font-size:10px;color:var(--color-text-secondary);font-style:italic;margin-top:5px}
+.fv{background:#e6f1fb;border-radius:8px;padding:8px 12px;margin-bottom:.9rem;font-size:11px;color:#185fa5;font-weight:600}
+.sc2{background:var(--color-background-secondary,#f8f8f8);border-radius:9px;padding:.7rem .9rem;display:flex;flex-direction:column;gap:4px}
+.sl{font-size:10px;color:var(--color-text-secondary);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.sv2{font-size:22px;font-weight:800;color:var(--color-text-primary)}
+.sav{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:white;margin-right:6px;flex-shrink:0}
+.sx{overflow-x:auto}
+.vuoto{font-size:12px;color:var(--color-text-secondary);padding:.9rem 0;text-align:center;font-style:italic}
+.scrutinio-input{width:44px;padding:4px 5px;border:.5px solid var(--cb);border-radius:5px;font-size:11px;text-align:center;background:var(--color-background-primary,white);color:var(--color-text-primary)}
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:999;display:flex;align-items:center;justify-content:center;min-height:400px}
+.modal{background:var(--color-background-primary,white);border-radius:12px;padding:1.2rem;max-width:440px;width:92%}
+.modal h3{font-size:15px;margin-bottom:.9rem;font-family:var(--serif);font-weight:700}
+#save-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--cs);z-index:9999;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+#save-bar.saving{transform:scaleX(1)}
+#toast{position:fixed;bottom:18px;right:18px;z-index:9999;background:var(--cs);color:white;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;font-family:var(--sans);opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none}
+#toast.show{opacity:1;transform:translateY(0)}
+#toast.err{background:var(--cd)}
+@media(max-width:560px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}.fr{flex-direction:column}}
+</style>
+
+<!-- LOGIN -->
+<div id="login-wrap">
+  <div class="lbox">
+    <div class="llogo">C</div>
+    <h2>ClasseViva Pro</h2>
+    <div class="sub">Registro Elettronico Digitale</div>
+    <div class="lroles">
+      <button class="lrole active" onclick="setLR('docente',this)">👨‍🏫 Docente</button>
+      <button class="lrole" onclick="setLR('famiglia',this)">👨‍👩‍👧 Famiglia</button>
+    </div>
+    <div class="lfield">
+      <input type="password" id="pwd-inp" placeholder="Inserisci la password..." onkeydown="if(event.key==='Enter')doLogin()"/>
+      <button class="eye-btn" onclick="toggleEye()">👁</button>
+    </div>
+    <div class="lerr" id="lerr"></div>
+    <button class="lbtn" onclick="doLogin()">Accedi al Registro</button>
+    <div class="lhint" id="lhint">Docente: <strong>docente123</strong><br>Famiglia: <strong>famiglia123</strong></div>
+    <span class="cpwd" onclick="openChangePwd()">🔑 Cambia password</span>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" style="display:none">
+  <div id="save-bar"></div>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-i">C</div>
+      <div><h1>ClasseViva Pro</h1><span>Registro Elettronico Digitale</span></div>
+    </div>
+    <div class="hright">
+      <span class="ubadge" id="ubadge"></span>
+      <div id="mode-btns" style="display:flex;gap:5px">
+        <button class="mbtn active" onclick="setMode('docente')">Docente</button>
+        <button class="mbtn" onclick="setMode('famiglia')">Famiglia</button>
+      </div>
+      <button class="lout" onclick="doLogout()">⬅ Esci</button>
+    </div>
+  </div>
+  <!-- BARRA CLASSI -->
+  <div class="cbar" id="cbar-wrap">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap" id="classi-tags"></div>
+    <button class="cbar-btn" onclick="openAddClasse()">+ Nuova classe</button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600">
+      Data: <input type="date" id="data-sel" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:white;padding:3px 8px;border-radius:5px;font-size:11px;font-family:var(--sans)" onchange="render()"/>
+    </div>
+  </div>
+  <div class="tabs" id="tab-bar"></div>
+  <div class="content" id="main-content"></div>
+</div>
+
+<div id="toast"></div>
+<div id="modal-container"></div>
+
+<script>
+const TODAY=new Date().toISOString().split('T')[0];
+
+const MATERIE=[
+  {nome:'Italiano',doc:'Prof.ssa Greco'},{nome:'Latino',doc:'Prof.ssa Greco'},
+  {nome:'Matematica',doc:'Prof. Rossi'},{nome:'Fisica',doc:'Prof. Rossi'},
+  {nome:'Storia',doc:'Prof. Marini'},{nome:'Filosofia',doc:'Prof. Marini'},
+  {nome:'Inglese',doc:'Prof.ssa Costa'},{nome:'Scienze Nat.',doc:'Prof.ssa Mele'},
+  {nome:'Disegno/Arte',doc:'Prof. Longo'},{nome:'Ed. Fisica',doc:'Prof. Bruno'},
+  {nome:'Religione',doc:'Prof.ssa Fanti'},
+];
+const ORE=[
+  {ora:'1ª',oi:'08:00',of:'09:00'},{ora:'2ª',oi:'09:00',of:'10:00'},
+  {ora:'3ª',oi:'10:00',of:'11:00'},{ora:'4ª',oi:'11:00',of:'12:00'},
+  {ora:'5ª',oi:'12:00',of:'13:00'},{ora:'6ª',oi:'13:00',of:'14:00'},
+];
+const AVC=['#1a3a5c','#2e7d9f','#c8973a','#2d7a4f','#7c3d8a','#b03030','#0f6e56','#3c3489','#b35f1a','#185fa5','#555'];
+
+let PWDS={docente:'docente123',famiglia:'famiglia123'};
+let LR='docente',curRole='docente',mode='docente',activeTab='appello',selS=null;
+
+// Classi gestite dinamicamente
+let classi=['3ª A — Scientifico','3ª B — Classico','4ª A — Scientifico'];
+let classeAttiva='3ª A — Scientifico';
+
+let students=[
+  {id:1,cognome:'Addabbo',nome:'Giuseppe',initials:'AG'},
+  {id:2,cognome:'Bove',nome:'Anita',initials:'BA'},
+  {id:3,cognome:'De Chirico',nome:'Riccardo',initials:'DR'},
+  {id:4,cognome:'Aversa',nome:'Giorgia',initials:'AG'},
+  {id:5,cognome:'Castrì',nome:'Teresa',initials:'CT'},
+  {id:6,cognome:'Cannarile',nome:'Paride',initials:'CP'},
+  {id:7,cognome:'Di Pierro',nome:'Antonio',initials:'DA'},
+  {id:8,cognome:'Pagliara',nome:'Sofia',initials:'PS'},
+  {id:9,cognome:'Mancini',nome:'Giovanna',initials:'MG'},
+  {id:10,cognome:'Santacroce',nome:'Sofia',initials:'SS'},
+  {id:11,cognome:'Letizia',nome:'Rocco',initials:'LR'},
+];
+
+let voti={},presenze={},note=[],oreFirmate=[],supplenze=[],scrutini=[],compiti=[],attivita=[];
+
+function initData(){
+  voti={};presenze={};
+  students.forEach(s=>{voti[s.id]=[];presenze[s.id]={stato:'—',giustificata:false,motivo:'',orario:''};});
+  note=[];supplenze=[];scrutini=[];compiti=[];attivita=[];
+  oreFirmate=ORE.map(o=>({...o,docente:'',materia:'',firmato:false}));
+}
+
+// ── SAVE ──
+let saveTimer=null;
+function triggerSave(){
+  clearTimeout(saveTimer);
+  document.getElementById('save-bar').classList.add('saving');
+  saveTimer=setTimeout(()=>saveAll(),350);
+}
+async function saveAll(){
+  try{
+    const payload={students,voti,presenze,note,oreFirmate,supplenze,scrutini,compiti,attivita,classi,classeAttiva};
+    await window.storage.set('cv_v7',JSON.stringify(payload));
+    await window.storage.set('cv_pwds',JSON.stringify(PWDS));
+    showToast('✓ Salvato');
+  }catch(e){showToast('⚠ Errore',true);}
+  setTimeout(()=>document.getElementById('save-bar').classList.remove('saving'),500);
+}
+async function loadAll(){
+  try{
+    const r=await window.storage.get('cv_v7');
+    if(r&&r.value){
+      const d=JSON.parse(r.value);
+      if(d.students)students=d.students;
+      if(d.voti)voti=d.voti;
+      if(d.presenze)presenze=d.presenze;
+      if(d.note)note=d.note;
+      if(d.supplenze)supplenze=d.supplenze;
+      if(d.scrutini)scrutini=d.scrutini;
+      if(d.compiti)compiti=d.compiti;
+      if(d.attivita)attivita=d.attivita;
+      if(d.classi&&d.classi.length)classi=d.classi;
+      if(d.classeAttiva)classeAttiva=d.classeAttiva;
+      oreFirmate=d.oreFirmate||ORE.map(o=>({...o,docente:'',materia:'',firmato:false}));
+      students.forEach(s=>{
+        if(!voti[s.id])voti[s.id]=[];
+        if(!presenze[s.id])presenze[s.id]={stato:'—',giustificata:false,motivo:'',orario:''};
+        else if(presenze[s.id].orario===undefined)presenze[s.id].orario='';
+      });
+    }else{initData();}
+  }catch(e){initData();}
+  try{const p=await window.storage.get('cv_pwds');if(p&&p.value)PWDS=JSON.parse(p.value);}catch(e){}
+}
+
+let tt;
+function showToast(msg,err=false){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='show'+(err?' err':'');
+  clearTimeout(tt);tt=setTimeout(()=>t.className='',2200);
+}
+
+// ── LOGIN ──
+function setLR(r,btn){LR=r;document.querySelectorAll('.lrole').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('lerr').textContent='';document.getElementById('pwd-inp').value='';}
+function toggleEye(){const i=document.getElementById('pwd-inp');i.type=i.type==='password'?'text':'password';}
+function doLogin(){
+  const pwd=document.getElementById('pwd-inp').value;
+  if(pwd===PWDS[LR]){
+    curRole=LR;mode=LR;
+    document.getElementById('lerr').textContent='';
+    document.getElementById('login-wrap').style.display='none';
+    document.getElementById('main-app').style.display='block';
+    document.getElementById('data-sel').value=TODAY;
+    document.getElementById('ubadge').textContent=LR==='docente'?'👨‍🏫 Docente':'👨‍👩‍👧 Famiglia';
+    if(LR==='famiglia'){document.getElementById('mode-btns').style.display='none';activeTab='fam_voti';selS=students[0];}
+    else{document.getElementById('mode-btns').style.display='flex';activeTab='appello';}
+    renderClassiBar();render();
+  }else{document.getElementById('lerr').textContent='❌ Password errata. Riprova.';document.getElementById('pwd-inp').value='';document.getElementById('pwd-inp').focus();}
+}
+async function doLogout(){await saveAll();document.getElementById('main-app').style.display='none';document.getElementById('login-wrap').style.display='flex';document.getElementById('pwd-inp').value='';document.getElementById('lerr').textContent='';document.getElementById('lhint').innerHTML=`Docente: <strong>${PWDS.docente}</strong><br>Famiglia: <strong>${PWDS.famiglia}</strong>`;}
+function openChangePwd(){
+  document.getElementById('modal-container').innerHTML=`<div class="modal-bg" onclick="closeMD(event)"><div class="modal">
+    <h3>🔑 Cambia password</h3>
+    <div class="fg" style="margin-bottom:10px"><label>Profilo</label><select id="cp-r" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%"><option value="docente">👨‍🏫 Docente</option><option value="famiglia">👨‍👩‍👧 Famiglia</option></select></div>
+    <div class="fg" style="margin-bottom:10px"><label>Nuova password</label><input type="password" id="cp-n" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%" placeholder="Min. 4 caratteri"/></div>
+    <div class="fg" style="margin-bottom:10px"><label>Conferma</label><input type="password" id="cp-c" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%"/></div>
+    <div id="cp-e" style="color:var(--cd);font-size:11px;min-height:16px;margin-bottom:8px;font-weight:600"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="document.getElementById('modal-container').innerHTML=''">Annulla</button>
+      <button class="btn bp2" onclick="salvaPassword()">Salva password</button>
+    </div>
+  </div></div>`;
+}
+async function salvaPassword(){
+  const r=document.getElementById('cp-r').value,n=document.getElementById('cp-n').value,c=document.getElementById('cp-c').value;
+  if(n.length<4){document.getElementById('cp-e').textContent='Minimo 4 caratteri';return;}
+  if(n!==c){document.getElementById('cp-e').textContent='Le password non coincidono';return;}
+  PWDS[r]=n;await window.storage.set('cv_pwds',JSON.stringify(PWDS));
+  document.getElementById('modal-container').innerHTML='';
+  showToast('✓ Password aggiornata!');
+  document.getElementById('lhint').innerHTML=`Docente: <strong>${PWDS.docente}</strong><br>Famiglia: <strong>${PWDS.famiglia}</strong>`;
+}
+
+// ── GESTIONE CLASSI ──
+function renderClassiBar(){
+  document.getElementById('classi-tags').innerHTML=classi.map((c,i)=>
+    `<span class="classe-tag ${c===classeAttiva?'active':''}" onclick="setClasse('${c.replace(/'/g,"\\'")}')">
+      ${c}
+      ${curRole==='docente'?`<button onclick="event.stopPropagation();delClasse(${i})" title="Elimina classe">✕</button>`:''}
+    </span>`
+  ).join('');
+}
+function setClasse(c){classeAttiva=c;renderClassiBar();render();}
+function openAddClasse(){
+  document.getElementById('modal-container').innerHTML=`<div class="modal-bg" onclick="closeMD(event)"><div class="modal">
+    <h3>🏫 Crea nuova classe</h3>
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem">Inserisci il nome della classe che vuoi aggiungere al registro.</div>
+    <div class="fg" style="margin-bottom:8px"><label>Anno</label>
+      <select id="nc-anno" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%">
+        ${['1ª','2ª','3ª','4ª','5ª'].map(a=>`<option>${a}</option>`).join('')}
+      </select></div>
+    <div class="fg" style="margin-bottom:8px"><label>Sezione</label>
+      <input type="text" id="nc-sez" maxlength="2" placeholder="es. A, B, C..." style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%;text-transform:uppercase"/></div>
+    <div class="fg" style="margin-bottom:12px"><label>Indirizzo</label>
+      <select id="nc-ind" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%">
+        ${['Scientifico','Classico','Linguistico','Scienze Umane','Tecnico','Professionale','Artistico','Musicale'].map(i=>`<option>${i}</option>`).join('')}
+      </select></div>
+    <div style="background:var(--color-background-secondary,#f8f8f8);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--color-text-secondary);margin-bottom:12px">
+      Anteprima: <strong id="nc-preview" style="color:var(--cp)">3ª A — Scientifico</strong>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="document.getElementById('modal-container').innerHTML=''">Annulla</button>
+      <button class="btn bp2" onclick="aggiungiClasse()">+ Crea classe</button>
+    </div>
+  </div></div>`;
+  // anteprima live
+  ['nc-anno','nc-sez','nc-ind'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('input',aggiornaPrev);
+    if(el)el.addEventListener('change',aggiornaPrev);
+  });
+}
+function aggiornaPrev(){
+  const a=document.getElementById('nc-anno')?.value||'3ª';
+  const s=(document.getElementById('nc-sez')?.value||'A').toUpperCase();
+  const i=document.getElementById('nc-ind')?.value||'Scientifico';
+  const pr=document.getElementById('nc-preview');
+  if(pr)pr.textContent=`${a} ${s} — ${i}`;
+}
+function aggiungiClasse(){
+  const a=document.getElementById('nc-anno').value;
+  const s=(document.getElementById('nc-sez').value||'A').toUpperCase().trim();
+  const i=document.getElementById('nc-ind').value;
+  if(!s){alert('Inserisci la sezione.');return;}
+  const nome=`${a} ${s} — ${i}`;
+  if(classi.includes(nome)){alert('Questa classe esiste già.');return;}
+  classi.push(nome);classeAttiva=nome;
+  document.getElementById('modal-container').innerHTML='';
+  renderClassiBar();render();triggerSave();
+}
+function delClasse(i){
+  if(classi.length<=1){alert('Devi avere almeno una classe.');return;}
+  if(!confirm(`Eliminare la classe "${classi[i]}"?`))return;
+  classi.splice(i,1);
+  if(classeAttiva===classi[i]||!classi.includes(classeAttiva))classeAttiva=classi[0];
+  renderClassiBar();render();triggerSave();
+}
+
+// ── TABS ──
+const DTABS=[
+  {id:'appello',label:'Appello',icon:'📋'},{id:'voti',label:'Voti',icon:'📊'},
+  {id:'firme',label:'Firme Ore',icon:'✍'},{id:'compiti',label:'Compiti',icon:'📚'},
+  {id:'attivita',label:'Attività Svolte',icon:'🗒'},{id:'note',label:'Note',icon:'📝'},
+  {id:'supplenze',label:'Supplenze',icon:'🔄'},{id:'scrutini',label:'Scrutini',icon:'🎓'},
+  {id:'alunni',label:'Alunni',icon:'👥'},
+];
+const FTABS=[
+  {id:'fam_voti',label:'Voti',icon:'📊'},{id:'fam_presenze',label:'Presenze',icon:'📋'},
+  {id:'fam_compiti',label:'Compiti',icon:'📚'},{id:'fam_attivita',label:'Attività',icon:'🗒'},
+  {id:'fam_note',label:'Note',icon:'📝'},{id:'fam_comunicazioni',label:'Comunicazioni',icon:'📢'},
+];
+
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('active',(m==='docente'&&b.textContent==='Docente')||(m==='famiglia'&&b.textContent==='Famiglia')));
+  activeTab=m==='docente'?'appello':'fam_voti';selS=students[0];render();
+}
+function render(){
+  const tabs=mode==='docente'?DTABS:FTABS;
+  document.getElementById('tab-bar').innerHTML=tabs.map(t=>`<div class="tab ${activeTab===t.id?'active':''}" onclick="setTab('${t.id}')"><span style="font-size:12px">${t.icon}</span>${t.label}</div>`).join('');
+  const map={appello:rAppello,voti:rVoti,firme:rFirme,compiti:rCompiti,attivita:rAttivita,note:rNote,supplenze:rSupplenze,scrutini:rScrutini,alunni:rAlunni,fam_voti:rFamVoti,fam_presenze:rFamPresenze,fam_compiti:rFamCompiti,fam_attivita:rFamAttivita,fam_note:rFamNote,fam_comunicazioni:rFamCom};
+  document.getElementById('main-content').innerHTML=(map[activeTab]||(() =>''))();
+}
+function setTab(id){activeTab=id;render();}
+function gd(){return document.getElementById('data-sel')?.value||TODAY;}
+function av(s){return `<span class="sav" style="background:${AVC[(s.id-1)%AVC.length]}">${s.initials}</span>`;}
+
+// ── APPELLO ──
+function rAppello(){
+  const pc=Object.values(presenze).filter(v=>v.stato==='P').length;
+  const ac=Object.values(presenze).filter(v=>v.stato==='A').length;
+  const rc=Object.values(presenze).filter(v=>v.stato==='R').length;
+  const uc=Object.values(presenze).filter(v=>v.stato==='U').length;
+  return `<div class="g4" style="margin-bottom:.9rem">
+    <div class="sc2"><div class="sl">Presenti</div><div class="sv2" style="color:var(--cs)">${pc}</div></div>
+    <div class="sc2"><div class="sl">Assenti</div><div class="sv2" style="color:var(--cd)">${ac}</div></div>
+    <div class="sc2"><div class="sl">Ritardi</div><div class="sv2" style="color:var(--cg)">${rc}</div></div>
+    <div class="sc2"><div class="sl">Uscite ant.</div><div class="sv2" style="color:#185fa5">${uc}</div></div>
+  </div>
+  <div class="card">
+    <div class="stitle">Registro Presenze — ${gd()} &nbsp;<span style="font-size:11px;font-weight:400;font-family:var(--sans);color:var(--color-text-secondary)">Classe: ${classeAttiva}</span></div>
+    <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:10px;font-style:italic">Clicca P · A · R · U — per R e U inserisci l'orario — × azzera — salvataggio automatico</div>
+    <table>
+      <thead><tr>
+        <th style="width:28px">#</th>
+        <th style="min-width:155px">Alunno</th>
+        <th style="min-width:145px">Registra</th>
+        <th style="min-width:110px">Stato</th>
+        <th style="min-width:150px">Orario ritardo/uscita</th>
+        <th style="min-width:130px">Giustificazione</th>
+        <th>Azioni</th>
+      </tr></thead>
+      <tbody>${students.map((s,i)=>{
+        const p=presenze[s.id]||{stato:'—',giustificata:false,motivo:'',orario:''};
+        const ng=p.stato==='A'||p.stato==='R'||p.stato==='U';
+        const lbl=p.stato==='P'?'Presente':p.stato==='A'?'Assente':p.stato==='R'?'Ritardo':p.stato==='U'?'Uscita ant.':'—';
+        const bdc=p.stato==='P'?'bg':p.stato==='A'?'br':p.stato==='R'?'bo':p.stato==='U'?'bb':'bx';
+        const showTime=p.stato==='R'||p.stato==='U';
+        return `<tr>
+          <td style="text-align:center;color:var(--color-text-secondary);font-size:11px">${i+1}</td>
+          <td style="white-space:nowrap">${av(s)}<strong>${s.cognome}</strong> ${s.nome}</td>
+          <td style="white-space:nowrap">
+            <span class="pc pp" style="${p.stato!=='P'?'opacity:.28':''}" onclick="setP(${s.id},'P')" title="Presente">P</span>
+            <span class="pc pa" style="${p.stato!=='A'?'opacity:.28':''}" onclick="setP(${s.id},'A')" title="Assente">A</span>
+            <span class="pc pr" style="${p.stato!=='R'?'opacity:.28':''}" onclick="setP(${s.id},'R')" title="Ritardo">R</span>
+            <span class="pc pu" style="${p.stato!=='U'?'opacity:.28':''}" onclick="setP(${s.id},'U')" title="Uscita anticipata">U</span>
+            <span class="pc-reset" onclick="resetP(${s.id})" title="Azzera">×</span>
+          </td>
+          <td><span class="badge ${bdc}">${lbl}</span></td>
+          <td>
+            ${showTime?`<div class="orario-chip ${p.stato==='R'?'rit':'usc'}">
+              <span>${p.stato==='R'?'🕐 Entrato alle':'🚪 Uscito alle'}</span>
+              <input type="time" value="${p.orario||''}" onchange="setOrario(${s.id},this.value)" title="${p.stato==='R'?'Orario di arrivo':'Orario di uscita'}"/>
+            </div>`:''}
+          </td>
+          <td>${ng?`<span class="badge ${p.giustificata?'giu-si':'giu-no'}">${p.giustificata?'✓ Giustificata':'⏳ Da giustificare'}</span>`:''}</td>
+          <td style="white-space:nowrap">
+            ${ng&&!p.giustificata?`<button class="btn bsm bg2" onclick="giustifica(${s.id})">Giustifica</button>`:''}
+            ${ng&&p.giustificata?`<button class="btn bsm bd" onclick="annullaGiu(${s.id})">Annulla giu.</button>`:''}
+          </td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn bd bsm" onclick="resetTutti()">Azzera tutto</button>
+    </div>
+  </div>`;
+}
+async function setP(id,stato){
+  if(!presenze[id])presenze[id]={stato:'—',giustificata:false,motivo:'',orario:''};
+  presenze[id].stato=stato;
+  if(stato==='P'||stato==='A'){presenze[id].giustificata=stato==='P'?false:presenze[id].giustificata;presenze[id].orario='';}
+  if(stato==='R'||stato==='U'){
+    // Suggerisci orario attuale
+    const now=new Date();
+    presenze[id].orario=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  }
+  render();triggerSave();
+}
+async function setOrario(id,val){
+  if(!presenze[id])presenze[id]={stato:'—',giustificata:false,motivo:'',orario:''};
+  presenze[id].orario=val;triggerSave();
+}
+async function resetP(id){presenze[id]={stato:'—',giustificata:false,motivo:'',orario:''};render();triggerSave();}
+async function resetTutti(){if(!confirm('Azzerare tutte le presenze?'))return;students.forEach(s=>{presenze[s.id]={stato:'—',giustificata:false,motivo:'',orario:''};});render();triggerSave();}
+async function giustifica(id){const m=prompt('Motivo (opzionale):');if(m===null)return;presenze[id].giustificata=true;presenze[id].motivo=m;render();triggerSave();}
+async function annullaGiu(id){presenze[id].giustificata=false;presenze[id].motivo='';render();triggerSave();}
+
+// ── VOTI ──
+function rVoti(){
+  const sm=MATERIE.map(m=>m.nome.substring(0,4)+'.');
+  return `<div class="card">
+    <div class="stitle">Inserisci Voto</div>
+    <div class="fr">
+      <div class="fg"><label>Alunno</label><select id="va" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px">${students.map(s=>`<option value="${s.id}">${s.cognome} ${s.nome}</option>`).join('')}</select></div>
+      <div class="fg"><label>Materia</label><select id="vm" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px">${MATERIE.map((m,i)=>`<option value="${i}">${m.nome}</option>`).join('')}</select></div>
+      <div class="fg"><label>Tipo</label><select id="vt" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"><option>Orale</option><option>Scritto</option><option>Pratico</option></select></div>
+      <div class="fg"><label>Voto (1–10)</label><input type="number" id="vv" min="1" max="10" value="7" style="width:60px;padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <button class="btn bp2" style="align-self:flex-end" onclick="addVoto()">+ Aggiungi</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">Registro Voti — ${classeAttiva}</div>
+    <div class="sx"><table>
+      <thead><tr><th style="min-width:135px">Alunno</th>${MATERIE.map((m,i)=>`<th style="text-align:center;min-width:62px" title="${m.nome}">${sm[i]}</th>`).join('')}<th style="text-align:center;min-width:50px">Media</th></tr></thead>
+      <tbody>${students.map(s=>{
+        const sv=voti[s.id]||[];const all=sv.map(v=>v.voto);
+        const media=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):'—';
+        const mc=media==='—'?'var(--color-text-secondary)':parseFloat(media)>=6?'var(--cs)':'var(--cd)';
+        return `<tr><td style="white-space:nowrap">${av(s)}<strong>${s.cognome}</strong> ${s.nome}</td>
+          ${MATERIE.map((m,mi)=>{const mv=(voti[s.id]||[]).filter(v=>v.mi===mi);return `<td style="text-align:center">${mv.length?mv.map(v=>`<span class="vcx"><span style="color:${v.voto>=6?'var(--cs)':'var(--cd)'}">${v.voto}</span><button onclick="delVoto(${s.id},${v.id})">×</button></span>`).join(''):`<span style="color:var(--color-text-secondary);font-size:10px">·</span>`}</td>`;}).join('')}
+          <td style="text-align:center;font-weight:800;font-size:13px;color:${mc}">${media}</td></tr>`;
+      }).join('')}</tbody>
+    </table></div>
+    <div style="margin-top:8px;font-size:10px;color:var(--color-text-secondary)">${MATERIE.map((m,i)=>`<span style="margin-right:9px"><strong>${sm[i]}</strong> ${m.nome}</span>`).join('')}</div>
+  </div>`;
+}
+async function addVoto(){const sid=parseInt(document.getElementById('va').value),mi=parseInt(document.getElementById('vm').value),tipo=document.getElementById('vt').value,v=parseInt(document.getElementById('vv').value);if(v<1||v>10){alert('Voto non valido');return;}if(!voti[sid])voti[sid]=[];voti[sid].push({id:Date.now(),mi,voto:v,tipo,data:gd()});render();triggerSave();}
+async function delVoto(sid,vid){if(!confirm('Eliminare?'))return;voti[sid]=(voti[sid]||[]).filter(v=>v.id!==vid);render();triggerSave();}
+
+// ── FIRME ──
+function rFirme(){
+  const fn=oreFirmate.filter(o=>o.firmato).length;
+  return `<div class="card">
+    <div class="stitle">Registro Firme Ore — ${gd()}</div>
+    <div style="display:flex;gap:16px;margin-bottom:14px;font-size:12px">
+      <span style="color:var(--cs);font-weight:700">● ${fn} firmate</span>
+      <span style="color:var(--cd);font-weight:700">● ${oreFirmate.length-fn} non firmate</span>
+    </div>
+    <div class="sx"><table class="ftable">
+      <thead><tr>
+        <th style="text-align:left;min-width:55px">Ora</th><th style="min-width:120px">Orario</th>
+        <th style="min-width:165px">Docente firmatario</th><th style="min-width:135px">Materia svolta</th>
+        <th style="min-width:100px">Stato</th><th style="min-width:160px">Azioni</th>
+      </tr></thead>
+      <tbody>${oreFirmate.map((o,i)=>`<tr class="${o.firmato?'frow-ok':'frow-no'}">
+        <td><span class="ora-badge">${o.ora}</span></td>
+        <td style="font-weight:700;font-size:13px">🕐 ${o.oi} — ${o.of}</td>
+        <td>${o.firmato?`<span style="font-weight:700;color:var(--cp)">${o.docente}</span>`:`<input type="text" id="doc-${i}" placeholder="Nome docente..." style="width:100%;padding:5px 9px;border:.5px solid var(--cb);border-radius:6px;font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)"/>`}</td>
+        <td>${o.firmato?`<span class="badge bb">${o.materia}</span>`:`<select id="mat-${i}" style="width:100%;padding:5px 8px;border:.5px solid var(--cb);border-radius:6px;font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)">${MATERIE.map(m=>`<option>${m.nome}</option>`).join('')}</select>`}</td>
+        <td style="text-align:center">${o.firmato?`<span class="badge bg">✓ Firmata</span>`:`<span class="badge br">✗ Non firmata</span>`}</td>
+        <td style="text-align:center;white-space:nowrap">
+          ${o.firmato?`<button class="btn bsm bd" onclick="delFirma(${i})">✕ Rimuovi</button> <button class="btn bsm" onclick="openSupplModal(${i})">Supplenza</button>`:`<button class="btn bsm bp2" onclick="firmaOra(${i})">✍ Firma</button> <button class="btn bsm" onclick="openSupplModal(${i})">Supplenza</button>`}
+        </td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+    <div style="margin-top:12px;padding-top:10px;border-top:.5px solid var(--cb);display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn bd bsm" onclick="resetFirme()">Azzera tutte le firme</button>
+    </div>
+  </div>`;
+}
+async function firmaOra(i){const d=document.getElementById(`doc-${i}`),m=document.getElementById(`mat-${i}`);const n=d?d.value.trim():'';if(!n){alert('Inserisci il nome del docente.');d&&d.focus();return;}oreFirmate[i].firmato=true;oreFirmate[i].docente=n;oreFirmate[i].materia=m?m.value:'—';render();triggerSave();}
+async function delFirma(i){if(!confirm('Rimuovere la firma?'))return;oreFirmate[i].firmato=false;oreFirmate[i].docente='';oreFirmate[i].materia='';render();triggerSave();}
+async function resetFirme(){if(!confirm('Azzerare tutte le firme?'))return;oreFirmate.forEach(o=>{o.firmato=false;o.docente='';o.materia='';});render();triggerSave();}
+function openSupplModal(i){
+  document.getElementById('modal-container').innerHTML=`<div class="modal-bg" onclick="closeMD(event)"><div class="modal">
+    <h3>Supplenza — ${oreFirmate[i].ora} ora (${oreFirmate[i].oi}–${oreFirmate[i].of})</h3>
+    <div class="fg" style="margin-bottom:9px"><label>Docente assente</label><input type="text" id="sa" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%"/></div>
+    <div class="fg" style="margin-bottom:9px"><label>Docente supplente</label><input type="text" id="sn" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%"/></div>
+    <div class="fg" style="margin-bottom:9px"><label>Materia</label><select id="sm2" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%">${MATERIE.map(m=>`<option>${m.nome}</option>`).join('')}</select></div>
+    <div class="fg" style="margin-bottom:9px"><label>Note attività</label><textarea id="sno" placeholder="Es: lettura autonoma, esercizi pag. 45..."></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="document.getElementById('modal-container').innerHTML=''">Annulla</button>
+      <button class="btn bgold" onclick="salvaSuppl(${i})">Registra supplenza</button>
+    </div>
+  </div></div>`;
+}
+async function salvaSuppl(i){const da=document.getElementById('sa').value.trim(),ds=document.getElementById('sn').value.trim();if(!ds){alert('Inserisci il supplente');return;}supplenze.push({id:Date.now(),ora:oreFirmate[i].ora,orario:`${oreFirmate[i].oi}–${oreFirmate[i].of}`,da:da||'—',ds,mat:document.getElementById('sm2').value,note:document.getElementById('sno').value,data:gd()});oreFirmate[i].firmato=true;oreFirmate[i].docente=ds;oreFirmate[i].materia=document.getElementById('sm2').value;document.getElementById('modal-container').innerHTML='';render();triggerSave();}
+
+// ── COMPITI ──
+function rCompiti(){
+  const data=gd();
+  const oggi=compiti.filter(c=>c.data===data&&c.classe===classeAttiva);
+  const futuri=compiti.filter(c=>c.scadenza>data&&c.classe===classeAttiva).sort((a,b)=>a.scadenza.localeCompare(b.scadenza));
+  return `<div class="card">
+    <div class="stitle">Assegna Compiti — ${classeAttiva}</div>
+    <div class="fr">
+      <div class="fg"><label>Materia</label><select id="cm" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px">${MATERIE.map((m,i)=>`<option value="${i}">${m.nome}</option>`).join('')}</select></div>
+      <div class="fg"><label>Tipo</label><select id="ct" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"><option>Esercizi</option><option>Studio</option><option>Ricerca</option><option>Lettura</option><option>Relazione</option><option>Ripasso</option><option>Altro</option></select></div>
+      <div class="fg"><label>Scadenza</label><input type="date" id="csc" value="${data}" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <div class="fg" style="flex:1;min-width:200px"><label>Descrizione compito</label><textarea id="cd" placeholder="Es: esercizi da pag. 45 al 48..."></textarea></div>
+      <div class="fg"><label>Docente</label><input type="text" id="cdo" placeholder="Prof. ..." style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <button class="btn bp2" style="align-self:flex-end" onclick="addCompito()">+ Assegna</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">📚 Compiti assegnati oggi — ${data}</div>
+    ${oggi.length?oggi.map(c=>{const ri=compiti.indexOf(c);return `<div class="comp-card">
+      <div class="comp-header">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="comp-mat">${MATERIE[c.mi]?MATERIE[c.mi].nome:'—'}</span>
+          <span class="badge bt">${c.tipo}</span>
+          <span style="font-size:10px;font-weight:700;color:var(--cs)">📅 Entro: ${c.scadenza}</span>
+        </div>
+        <button class="btn bsm bd" onclick="delCompito(${ri})">✕ Elimina</button>
+      </div>
+      <div class="comp-body">${c.descrizione}</div>
+      <div class="comp-meta">${c.docente} — assegnato il ${c.data}</div>
+    </div>`;}).join(''):'<p class="vuoto">Nessun compito assegnato per oggi.</p>'}
+  </div>
+  ${futuri.length?`<div class="card"><div class="stitle">📅 Compiti con scadenza futura</div>
+    ${futuri.map(c=>{const ri=compiti.indexOf(c);return `<div class="comp-card">
+      <div class="comp-header">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="comp-mat">${MATERIE[c.mi]?MATERIE[c.mi].nome:'—'}</span>
+          <span class="badge bt">${c.tipo}</span>
+          <span style="font-size:10px;font-weight:700;color:var(--ca)">📅 Entro: ${c.scadenza}</span>
+          <span style="font-size:10px;color:var(--color-text-secondary);font-style:italic">assegnato il ${c.data}</span>
+        </div>
+        <button class="btn bsm bd" onclick="delCompito(${ri})">✕ Elimina</button>
+      </div>
+      <div class="comp-body">${c.descrizione}</div>
+      <div class="comp-meta">${c.docente}</div>
+    </div>`;}).join('')}
+  </div>`:''}`;
+}
+async function addCompito(){const mi=parseInt(document.getElementById('cm').value),tipo=document.getElementById('ct').value,scadenza=document.getElementById('csc').value,descrizione=document.getElementById('cd').value.trim(),docente=document.getElementById('cdo').value.trim()||MATERIE[mi].doc;if(!descrizione){alert('Inserisci la descrizione.');return;}compiti.unshift({id:Date.now(),mi,tipo,scadenza,descrizione,docente,data:gd(),classe:classeAttiva});render();triggerSave();}
+async function delCompito(i){if(!confirm('Eliminare?'))return;compiti.splice(i,1);render();triggerSave();}
+
+// ── ATTIVITÀ ──
+function rAttivita(){
+  const data=gd();
+  const oggi=attivita.filter(a=>a.data===data&&a.classe===classeAttiva).sort((a,b)=>a.ora.localeCompare(b.ora));
+  const altre=attivita.filter(a=>a.data!==data&&a.classe===classeAttiva).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,12);
+  return `<div class="card">
+    <div class="stitle">Registra Attività Svolta — ${classeAttiva}</div>
+    <div class="fr">
+      <div class="fg"><label>Ora</label><select id="am-ora" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px">${ORE.map(o=>`<option value="${o.ora}">${o.ora} ora (${o.oi}–${o.of})</option>`).join('')}</select></div>
+      <div class="fg"><label>Materia</label><select id="am" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px">${MATERIE.map((m,i)=>`<option value="${i}">${m.nome}</option>`).join('')}</select></div>
+      <div class="fg"><label>Tipo attività</label><select id="at" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"><option>Lezione frontale</option><option>Esercitazione</option><option>Verifica</option><option>Discussione</option><option>Lavoro di gruppo</option><option>Laboratorio</option><option>Interrogazione</option><option>Correzione compiti</option><option>Altro</option></select></div>
+      <div class="fg" style="flex:1;min-width:200px"><label>Descrizione attività svolta</label><textarea id="ad" placeholder="Es: spiegazione capitolo 5, analisi del testo..."></textarea></div>
+      <div class="fg"><label>Docente</label><input type="text" id="ado" placeholder="Prof. ..." style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <button class="btn bp2" style="align-self:flex-end" onclick="addAttivita()">+ Registra</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">🗒 Attività svolte oggi — ${data}</div>
+    ${oggi.length?oggi.map(a=>{const ri=attivita.indexOf(a);return `<div class="att-card">
+      <div class="att-header">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="ora-badge" style="width:26px;height:26px;font-size:10px">${a.ora}</span>
+          <span class="att-mat">${MATERIE[a.mi]?MATERIE[a.mi].nome:'—'}</span>
+          <span class="badge bo">${a.tipo}</span>
+        </div>
+        <button class="btn bsm bd" onclick="delAttivita(${ri})">✕ Elimina</button>
+      </div>
+      <div class="att-body">${a.descrizione}</div>
+      <div class="att-meta">${a.docente} — ${a.data}</div>
+    </div>`;}).join(''):'<p class="vuoto">Nessuna attività registrata per oggi.</p>'}
+  </div>
+  ${altre.length?`<div class="card"><div class="stitle">📋 Ultime attività</div>
+    <table><thead><tr><th>Data</th><th>Ora</th><th>Materia</th><th>Tipo</th><th>Descrizione</th><th>Docente</th><th></th></tr></thead>
+    <tbody>${altre.map(a=>{const ri=attivita.indexOf(a);return `<tr>
+      <td style="font-size:10px;color:var(--color-text-secondary);font-style:italic;white-space:nowrap">${a.data}</td>
+      <td><span class="ora-badge" style="width:24px;height:24px;font-size:10px">${a.ora}</span></td>
+      <td style="font-weight:700">${MATERIE[a.mi]?MATERIE[a.mi].nome:'—'}</td>
+      <td><span class="badge bo">${a.tipo}</span></td>
+      <td style="font-size:11px;max-width:200px">${a.descrizione}</td>
+      <td style="font-size:10px;color:var(--color-text-secondary);font-style:italic">${a.docente}</td>
+      <td><button class="btn bsm bd" onclick="delAttivita(${ri})">✕</button></td>
+    </tr>`;}).join('')}</tbody></table>
+  </div>`:''}`;
+}
+async function addAttivita(){const mi=parseInt(document.getElementById('am').value),ora=document.getElementById('am-ora').value,tipo=document.getElementById('at').value,descrizione=document.getElementById('ad').value.trim(),docente=document.getElementById('ado').value.trim()||MATERIE[mi].doc;if(!descrizione){alert('Inserisci la descrizione.');return;}attivita.unshift({id:Date.now(),mi,ora,tipo,descrizione,docente,data:gd(),classe:classeAttiva});render();triggerSave();}
+async function delAttivita(i){if(!confirm('Eliminare?'))return;attivita.splice(i,1);render();triggerSave();}
+
+// ── NOTE ──
+function rNote(){
+  return `<div class="card">
+    <div class="stitle">Inserisci Nota</div>
+    <div class="fr">
+      <div class="fg"><label>Tipo nota</label><select id="nt" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"><option value="disciplinare">Disciplinare</option><option value="generica">Generica</option></select></div>
+      <div class="fg"><label>Destinatario</label><select id="na" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"><option value="Classe">Intera classe</option>${students.map(s=>`<option value="${s.cognome} ${s.nome}">${s.cognome} ${s.nome}</option>`).join('')}</select></div>
+      <div class="fg" style="flex:1;min-width:180px"><label>Testo della nota</label><textarea id="ntx" placeholder="Descrizione..."></textarea></div>
+      <div class="fg"><label>Docente</label><input type="text" id="nd" placeholder="Prof. ..." style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <button class="btn bp2" style="align-self:flex-end" onclick="addNota()">+ Aggiungi</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">Note Registrate (${note.length})</div>
+    ${note.length?note.map((n,i)=>`<div class="ni ni${n.tipo}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:6px;flex-wrap:wrap">
+        <span style="font-weight:700;font-size:13px">${n.studente}</span>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <span class="badge ${n.tipo==='disciplinare'?'br':'bb'}">${n.tipo}</span>
+          <span class="badge ${n.vista?'vis-si':'vis-no'}">${n.vista?'👁 Vista':'👁 Non vista'}</span>
+          <button class="btn bsm bd" onclick="delNota(${i})">✕ Elimina</button>
+        </div>
+      </div>
+      <div style="font-size:12px;line-height:1.5">${n.testo}</div>
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-top:4px;font-style:italic">${n.docente} — ${n.data}</div>
+    </div>`).join(''):'<p class="vuoto">Nessuna nota inserita.</p>'}
+  </div>`;
+}
+async function addNota(){const testo=document.getElementById('ntx').value.trim();if(!testo){alert('Inserisci il testo.');return;}note.unshift({id:Date.now(),tipo:document.getElementById('nt').value,studente:document.getElementById('na').value,testo,docente:document.getElementById('nd').value||'Docente',data:gd(),vista:false,classe:classeAttiva});render();triggerSave();}
+async function delNota(i){if(!confirm('Eliminare?'))return;note.splice(i,1);render();triggerSave();}
+
+// ── SUPPLENZE ──
+function rSupplenze(){
+  return `<div class="card">
+    <div class="stitle">Registra Supplenza</div>
+    <div class="fr">
+      <div class="fg"><label>Ora</label><select id="so" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px">${ORE.map(o=>`<option value="${o.ora}">${o.ora} ora (${o.oi}–${o.of})</option>`).join('')}</select></div>
+      <div class="fg"><label>Doc. assente</label><input type="text" id="sda" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <div class="fg"><label>Supplente</label><input type="text" id="sds" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <div class="fg"><label>Materia</label><select id="smat" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px">${MATERIE.map(m=>`<option>${m.nome}</option>`).join('')}</select></div>
+      <div class="fg"><label>Note</label><input type="text" id="snot" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <button class="btn bp2" style="align-self:flex-end" onclick="addSuppl()">Registra</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">Supplenze Registrate (${supplenze.length})</div>
+    ${supplenze.length?`<table><thead><tr><th>Data</th><th>Ora</th><th>Orario</th><th>Doc. assente</th><th>Supplente</th><th>Materia</th><th>Note</th><th></th></tr></thead>
+    <tbody>${supplenze.map((s,i)=>`<tr>
+      <td style="font-size:10px;color:var(--color-text-secondary);font-style:italic">${s.data||'—'}</td>
+      <td><span class="badge bo">${s.ora}</span></td><td style="font-size:10px">${s.orario||'—'}</td>
+      <td style="color:var(--cd);font-weight:700">${s.da}</td><td style="color:var(--cs);font-weight:700">${s.ds}</td>
+      <td>${s.mat}</td><td style="font-size:10px;color:var(--color-text-secondary);font-style:italic">${s.note}</td>
+      <td><button class="btn bsm bd" onclick="delSuppl(${i})">✕</button></td>
+    </tr>`).join('')}</tbody></table>`:'<p class="vuoto">Nessuna supplenza.</p>'}
+  </div>`;
+}
+async function addSuppl(){const da=document.getElementById('sda').value.trim(),ds=document.getElementById('sds').value.trim();if(!da||!ds){alert('Compila docente assente e supplente.');return;}const oV=document.getElementById('so').value,oO=ORE.find(o=>o.ora===oV);supplenze.push({id:Date.now(),ora:oV,orario:oO?`${oO.oi}–${oO.of}`:'—',da,ds,mat:document.getElementById('smat').value,note:document.getElementById('snot').value,data:gd()});render();triggerSave();}
+async function delSuppl(i){if(!confirm('Eliminare?'))return;supplenze.splice(i,1);render();triggerSave();}
+
+// ── SCRUTINI ──
+function rScrutini(){
+  const miei=scrutini.filter(sc=>sc.classe===classeAttiva);
+  return `<div class="card">
+    <div class="stitle">Nuovo Scrutinio — ${classeAttiva}</div>
+    <div class="fr" style="margin-bottom:10px">
+      <div class="fg"><label>Periodo</label><select id="sc-per" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"><option>1° Quadrimestre</option><option>2° Quadrimestre</option><option>Scrutinio Finale</option></select></div>
+      <div class="fg"><label>Data</label><input type="date" id="sc-data" value="${TODAY}" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <div class="fg" style="flex:1;min-width:170px"><label>Note generali</label><input type="text" id="sc-note" placeholder="Osservazioni..." style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;width:100%"/></div>
+    </div>
+    <div class="sx" style="margin-bottom:10px"><table>
+      <thead><tr><th style="min-width:130px">Alunno</th>${MATERIE.map(m=>`<th style="text-align:center;min-width:50px;font-size:9px">${m.nome.substring(0,5)}.</th>`).join('')}<th style="text-align:center;min-width:52px">Condotta</th><th style="text-align:center;min-width:65px">Esito</th></tr></thead>
+      <tbody>${students.map(s=>`<tr>
+        <td style="white-space:nowrap;font-size:12px">${av(s)}<strong>${s.cognome}</strong> ${s.nome}</td>
+        ${MATERIE.map((m,mi)=>`<td style="text-align:center"><input type="number" class="scrutinio-input" min="1" max="10" placeholder="—" id="scv-${s.id}-${mi}"/></td>`).join('')}
+        <td style="text-align:center"><input type="number" class="scrutinio-input" min="5" max="10" placeholder="—" id="scv-${s.id}-cond"/></td>
+        <td style="text-align:center"><select id="scv-${s.id}-esito" style="width:72px;padding:3px 4px;border:.5px solid var(--cb);border-radius:5px;font-size:10px;background:var(--color-background-primary);color:var(--color-text-primary)"><option value="">—</option><option>Ammesso</option><option>Non ammesso</option><option>Sospeso</option></select></td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+    <div style="text-align:right"><button class="btn bp2" onclick="salvaScrutinio()">💾 Salva scrutinio</button></div>
+  </div>
+  <div class="card">
+    <div class="stitle">Scrutini Salvati — ${classeAttiva} (${miei.length})</div>
+    ${miei.length?miei.map(sc=>`<div style="border:.5px solid var(--cb);border-radius:9px;margin-bottom:10px;overflow:hidden">
+      <div style="padding:9px 12px;background:var(--color-background-secondary,#f8f8f8);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <div><span style="font-weight:700;font-size:13px;font-family:var(--serif)">${sc.periodo}</span><span style="font-size:10px;color:var(--color-text-secondary);margin-left:8px;font-style:italic">${sc.data}</span>${sc.note?`<span style="font-size:10px;color:var(--color-text-secondary);margin-left:8px">— ${sc.note}</span>`:''}</div>
+        <button class="btn bsm bd" onclick="delScrutinio('${sc.id}')">✕ Elimina</button>
+      </div>
+      <div class="sx"><table>
+        <thead><tr><th style="min-width:120px">Alunno</th>${MATERIE.map(m=>`<th style="text-align:center;min-width:46px;font-size:9px">${m.nome.substring(0,5)}.</th>`).join('')}<th style="text-align:center">Cond.</th><th style="text-align:center">Esito</th></tr></thead>
+        <tbody>${students.map(s=>{const rv=sc.righe.find(r=>r.sid===s.id)||{voti:{},condotta:null,esito:''};return `<tr>
+          <td style="white-space:nowrap;font-size:11px">${av(s)}<strong>${s.cognome}</strong> ${s.nome}</td>
+          ${MATERIE.map((m,mi)=>{const v=rv.voti[mi];return `<td style="text-align:center">${v!=null?`<span class="vc ${v>=6?'vs':'vi'}">${v}</span>`:'<span style="color:var(--color-text-secondary);font-size:10px">—</span>'}</td>`;}).join('')}
+          <td style="text-align:center">${rv.condotta!=null?`<span class="vc" style="background:#f3e8fb;color:#7c3d8a">${rv.condotta}</span>`:'—'}</td>
+          <td style="text-align:center">${rv.esito?`<span class="badge ${rv.esito==='Ammesso'?'bg':rv.esito==='Non ammesso'?'br':'bo'}">${rv.esito}</span>`:'—'}</td>
+        </tr>`;}).join('')}</tbody>
+      </table></div>
+    </div>`).join(''):'<p class="vuoto">Nessuno scrutinio salvato.</p>'}
+  </div>`;
+}
+async function salvaScrutinio(){const periodo=document.getElementById('sc-per').value,data=document.getElementById('sc-data').value,note2=document.getElementById('sc-note').value;const righe=students.map(s=>{const vt={};MATERIE.forEach((m,mi)=>{const el=document.getElementById(`scv-${s.id}-${mi}`);if(el&&el.value)vt[mi]=parseInt(el.value);});const c=document.getElementById(`scv-${s.id}-cond`),e=document.getElementById(`scv-${s.id}-esito`);return{sid:s.id,voti:vt,condotta:c&&c.value?parseInt(c.value):null,esito:e?e.value:''};});scrutini.push({id:'sc'+Date.now(),classe:classeAttiva,periodo,data,righe,note:note2});render();triggerSave();}
+async function delScrutinio(id){if(!confirm('Eliminare?'))return;scrutini=scrutini.filter(s=>s.id!==id);render();triggerSave();}
+
+// ── ALUNNI ──
+function rAlunni(){
+  return `<div class="card">
+    <div class="stitle">Aggiungi Nuovo Alunno</div>
+    <div class="fr">
+      <div class="fg"><label>Cognome</label><input type="text" id="nc" placeholder="es. Ricci" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <div class="fg"><label>Nome</label><input type="text" id="nn" placeholder="es. Andrea" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <div class="fg"><label>Data nascita</label><input type="date" id="ndn" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px"/></div>
+      <div class="fg"><label>Cod. Fiscale</label><input type="text" id="ncf" style="padding:6px 10px;border:.5px solid var(--cb);border-radius:7px;text-transform:uppercase"/></div>
+      <button class="btn bp2" style="align-self:flex-end" onclick="addAlunno()">+ Aggiungi</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">Elenco Alunni — ${students.length} iscritti</div>
+    <table><thead><tr><th>#</th><th>Alunno</th><th>Presenza</th><th>Orario</th><th>Giustificazione</th><th>Voti</th><th>Media</th><th>Azioni</th></tr></thead>
+    <tbody>${students.map((s,i)=>{
+      const sv=(voti[s.id]||[]);const all=sv.map(v=>v.voto);
+      const media=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):'—';
+      const p=presenze[s.id]||{stato:'—',giustificata:false,orario:''};
+      const ng=p.stato==='A'||p.stato==='R'||p.stato==='U';
+      const showOra=p.stato==='R'||p.stato==='U';
+      return `<tr>
+        <td style="text-align:center;color:var(--color-text-secondary);font-size:11px">${i+1}</td>
+        <td style="white-space:nowrap">${av(s)}<strong>${s.cognome}</strong> ${s.nome}</td>
+        <td><span class="badge ${p.stato==='P'?'bg':p.stato==='A'?'br':p.stato==='R'?'bo':p.stato==='U'?'bb':'bx'}">${p.stato==='P'?'Presente':p.stato==='A'?'Assente':p.stato==='R'?'Ritardo':p.stato==='U'?'Uscita ant.':'—'}</span></td>
+        <td>${showOra&&p.orario?`<span class="badge ${p.stato==='R'?'bo':'bb'}">${p.stato==='R'?'🕐':'🚪'} ${p.orario}</span>`:''}</td>
+        <td>${ng?`<span class="badge ${p.giustificata?'giu-si':'giu-no'}">${p.giustificata?'✓':'⏳'}</span>`:''}</td>
+        <td style="text-align:center">${all.length}/${MATERIE.length}</td>
+        <td style="font-weight:800;color:${media==='—'?'var(--color-text-secondary)':parseFloat(media)>=6?'var(--cs)':'var(--cd)'}">${media}</td>
+        <td><button class="btn bsm bd" onclick="delAlunno(${s.id})">Rimuovi</button></td>
+      </tr>`;
+    }).join('')}</tbody></table>
+  </div>`;
+}
+async function addAlunno(){const c=document.getElementById('nc').value.trim(),n=document.getElementById('nn').value.trim();if(!c||!n){alert('Inserisci cognome e nome.');return;}const ns={id:Date.now(),cognome:c,nome:n,initials:(c[0]+n[0]).toUpperCase()};students.push(ns);presenze[ns.id]={stato:'—',giustificata:false,motivo:'',orario:''};voti[ns.id]=[];render();triggerSave();}
+async function delAlunno(id){if(!confirm('Rimuovere?'))return;students.splice(students.findIndex(s=>s.id===id),1);delete presenze[id];delete voti[id];render();triggerSave();}
+
+// ── FAMIGLIA ──
+function selStudent(id){selS=students.find(s=>s.id===parseInt(id));render();}
+function famSel(){const s=selS||students[0];return `<div style="margin-bottom:.9rem"><label style="font-size:10px;color:var(--color-text-secondary);font-weight:700;text-transform:uppercase;letter-spacing:.4px">Seleziona alunno: </label><select onchange="selStudent(this.value)" style="padding:5px 10px;border:.5px solid var(--cb);border-radius:7px;font-size:12px;margin-left:8px">${students.map(st=>`<option value="${st.id}" ${s.id===st.id?'selected':''}>${st.cognome} ${st.nome}</option>`).join('')}</select></div>`;}
+
+function rFamVoti(){
+  const s=selS||students[0];const sv=(voti[s.id]||[]);const all=sv.map(v=>v.voto);
+  const media=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):'—';
+  const mc=media==='—'?'var(--color-text-secondary)':parseFloat(media)>=6?'var(--cs)':'var(--cd)';
+  return `<div class="fv">Vista Famiglia — <strong>${s.cognome} ${s.nome}</strong></div>${famSel()}
+  <div class="g3" style="margin-bottom:.9rem">
+    <div class="sc2"><div class="sl">Media Generale</div><div class="sv2" style="color:${mc}">${media}</div></div>
+    <div class="sc2"><div class="sl">Voti Totali</div><div class="sv2">${all.length}</div></div>
+    <div class="sc2"><div class="sl">Insufficienze</div><div class="sv2" style="color:var(--cd)">${all.filter(v=>v<6).length}</div></div>
+  </div>
+  <div class="card"><div class="stitle">Voti per Materia</div>
+    <table><thead><tr><th>Materia</th><th>Docente</th><th>Voti</th><th>Media mat.</th></tr></thead>
+    <tbody>${MATERIE.map((m,mi)=>{const mv=sv.filter(v=>v.mi===mi);const mm=mv.length?(mv.reduce((a,b)=>a+b.voto,0)/mv.length).toFixed(1):'—';return `<tr>
+      <td style="font-weight:700">${m.nome}</td><td style="font-size:10px;color:var(--color-text-secondary);font-style:italic">${m.doc}</td>
+      <td>${mv.length?mv.map(v=>`<span class="vc ${v.voto>=6?'vs':'vi'}">${v.voto}</span>`).join(''):'<span style="color:var(--color-text-secondary);font-size:10px">—</span>'}</td>
+      <td style="font-weight:800;color:${mm==='—'?'var(--color-text-secondary)':parseFloat(mm)>=6?'var(--cs)':'var(--cd)'}">${mm}</td>
+    </tr>`;}).join('')}</tbody></table>
+  </div>`;
+}
+function rFamPresenze(){
+  const s=selS||students[0];const p=presenze[s.id]||{stato:'—',giustificata:false,motivo:'',orario:''};const ng=p.stato==='A'||p.stato==='R'||p.stato==='U';
+  const showOra=p.stato==='R'||p.stato==='U';
+  return `<div class="fv">Presenze di <strong>${s.cognome} ${s.nome}</strong></div>
+  <div class="card"><div class="stitle">Stato Oggi — ${gd()}</div>
+    <div style="display:flex;align-items:center;gap:14px;padding:6px 0;flex-wrap:wrap">
+      <span class="pc ${p.stato==='P'?'pp':p.stato==='A'?'pa':p.stato==='R'?'pr':'pu'}" style="width:36px;height:36px;font-size:16px">${p.stato}</span>
+      <div>
+        <div style="font-weight:700;font-size:14px">${p.stato==='P'?'Presente':p.stato==='A'?'Assente':p.stato==='R'?'Ritardo':p.stato==='U'?'Uscita anticipata':'Non registrato'}</div>
+        ${showOra&&p.orario?`<div style="font-size:13px;font-weight:700;margin-top:3px;color:${p.stato==='R'?'var(--cg)':'#185fa5'}">${p.stato==='R'?'🕐 Entrato alle':'🚪 Uscito alle'} <strong>${p.orario}</strong></div>`:''}
+        <div style="font-size:11px;color:var(--color-text-secondary);font-style:italic;margin-top:2px">${gd()}</div>
+      </div>
+      ${ng?`<div style="margin-left:auto">${p.giustificata?`<span class="badge giu-si" style="font-size:11px;padding:4px 10px">✓ Giustificata${p.motivo?' — '+p.motivo:''}</span>`:`<div style="display:flex;gap:6px;align-items:center"><span class="badge giu-no" style="font-size:11px;padding:4px 10px">⏳ Da giustificare</span><button class="btn bsm bg2" onclick="giustificaFam(${s.id})">Giustifica ora</button></div>`}</div>`:''}
+    </div>
+  </div>`;
+}
+async function giustificaFam(id){const m=prompt('Motivo:');if(m===null)return;presenze[id].giustificata=true;presenze[id].motivo=m;render();triggerSave();}
+function rFamCompiti(){
+  const data=gd();
+  const prossimi=compiti.filter(c=>c.scadenza>=data&&c.classe===classeAttiva).sort((a,b)=>a.scadenza.localeCompare(b.scadenza));
+  return `<div class="fv">📚 Compiti assegnati — ${classeAttiva}</div>
+  ${prossimi.length?prossimi.map(c=>`<div class="comp-card">
+    <div class="comp-header">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="comp-mat">${MATERIE[c.mi]?MATERIE[c.mi].nome:'—'}</span>
+        <span class="badge bt">${c.tipo}</span>
+        <span style="font-size:10px;font-weight:700;color:${c.scadenza===data?'var(--cd)':'var(--cs)'}">📅 Entro: ${c.scadenza}</span>
+      </div>
+    </div>
+    <div class="comp-body">${c.descrizione}</div>
+    <div class="comp-meta">${c.docente} — assegnato il ${c.data}</div>
+  </div>`).join(''):'<div class="card"><p class="vuoto">Nessun compito assegnato.</p></div>'}`;
+}
+function rFamAttivita(){
+  const data=gd();
+  const oggi=attivita.filter(a=>a.data===data&&a.classe===classeAttiva).sort((a,b)=>a.ora.localeCompare(b.ora));
+  return `<div class="fv">🗒 Attività svolte in classe — ${data} — ${classeAttiva}</div>
+  ${oggi.length?oggi.map(a=>`<div class="att-card">
+    <div class="att-header">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="ora-badge" style="width:26px;height:26px;font-size:10px">${a.ora}</span>
+        <span class="att-mat">${MATERIE[a.mi]?MATERIE[a.mi].nome:'—'}</span>
+        <span class="badge bo">${a.tipo}</span>
+      </div>
+    </div>
+    <div class="att-body">${a.descrizione}</div>
+    <div class="att-meta">${a.docente} — ${a.data}</div>
+  </div>`).join(''):'<div class="card"><p class="vuoto">Nessuna attività registrata per oggi.</p></div>'}`;
+}
+function rFamNote(){
+  const s=selS||students[0];const mn=note.filter(n=>n.studente===`${s.cognome} ${s.nome}`||n.studente==='Classe');
+  return `<div class="fv">Note relative a <strong>${s.cognome} ${s.nome}</strong></div>
+  ${mn.length?mn.map(n=>{const ri=note.indexOf(n);return `<div class="ni ni${n.tipo}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:6px;flex-wrap:wrap">
+      <span style="font-weight:700;font-size:13px">${n.studente}</span>
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <span class="badge ${n.tipo==='disciplinare'?'br':'bb'}">${n.tipo}</span>
+        ${n.vista?'<span class="badge vis-si">👁 Vista</span>':`<button class="btn bsm" style="background:#fff3cd;border-color:var(--cg);color:var(--cg)" onclick="segnaVista(${ri})">👁 Segna come vista</button>`}
+      </div>
+    </div>
+    <div style="font-size:12px;line-height:1.5">${n.testo}</div>
+    <div style="font-size:10px;color:var(--color-text-secondary);margin-top:4px;font-style:italic">${n.docente} — ${n.data}</div>
+  </div>`;}).join(''):'<div class="card"><p class="vuoto">Nessuna nota.</p></div>'}`;
+}
+async function segnaVista(i){note[i].vista=true;render();triggerSave();}
+function rFamCom(){return `<div class="fv">Comunicazioni ufficiali</div><div class="card"><p class="vuoto">Nessuna comunicazione presente.</p></div>`;}
+
+function closeMD(e){if(!e||e.target===e.currentTarget)document.getElementById('modal-container').innerHTML='';}
+
+// ── AVVIO ──
+loadAll().then(()=>{
+  document.getElementById('lhint').innerHTML=`Docente: <strong>${PWDS.docente}</strong><br>Famiglia: <strong>${PWDS.famiglia}</strong>`;
+});
+</script>
